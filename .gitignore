@@ -1,0 +1,32 @@
+# --- Data, checkpoints, and result artifacts (regenerable; do not commit) ---
+data_cache/
+datasets/
+outputs/
+*.parquet
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# --- Tooling ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+*.log
+
+# --- HF / torch caches if placed locally ---
+.cache/
+wandb/

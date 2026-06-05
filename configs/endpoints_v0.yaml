@@ -1,0 +1,59 @@
+version: v0
+notes: "Provisional endpoint set \u2014 the seven published datasets that must appear\
+  \ in the paper. Will be augmented (Task 4 follow-up) with the ToxCast assay endpoints\
+  \ that have >= 100 labelled PFAS in invitroDB v4.3."
+scaffold_split:
+  kind: MurckoScaffold
+  n_folds: 5
+  seed: 42
+  include_chirality: false
+ood_subfamily_holdout:
+- ultrashort-chain (<=C3) PFCAs
+- GenX / HFPO-DA family
+- ADONA
+- F-53B
+- fluorotelomer alcohols (FTOH n=4-10)
+few_shot_grid:
+  N_per_endpoint:
+  - 10
+  - 25
+  - 50
+  - 100
+  - all
+  n_seeds_per_N: 5
+endpoints:
+- id: ppara_binding_maeda2024
+  kind: binding
+  n_pfas: 211
+  label_kind: regression (binding score) + classification (binder/non-binder)
+  harvest_status: "manual \u2014 copy from SI"
+- id: httr_disruption_evangelista2025
+  kind: binding/disruption
+  n_pfas: 134
+  label_kind: classification (disruptor y/n) + regression (relative potency)
+  harvest_status: "manual \u2014 open-access download"
+- id: ttr_xspecies_almeida2026
+  kind: binding/disruption
+  n_pfas: 120
+  label_kind: classification (binder y/n)
+  harvest_status: "manual \u2014 copy from SI"
+- id: hsa_binding_jackson2021
+  kind: binding
+  n_pfas: 70
+  label_kind: regression (Tm shift)
+  harvest_status: "manual \u2014 copy from main text + SI"
+- id: hepatotox_lfabp_bondarenko2024
+  kind: binding (proxy for hepatotoxicity)
+  n_pfas: 150
+  label_kind: "regression (MD-derived \u0394G)"
+  harvest_status: "manual \u2014 clone repo"
+- id: kd_soil_water_xie2024
+  kind: partitioning
+  n_pfas: 1274
+  label_kind: regression (log Kd)
+  harvest_status: "manual \u2014 open download"
+- id: membrane_rejection_jeong2024
+  kind: process
+  n_pfas: curated
+  label_kind: regression (% rejection)
+  harvest_status: "manual \u2014 open download"

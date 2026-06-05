@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite the paper below."
+title: "A Chemical Foundation Model Benchmark for PFAS Bioactivity Prediction"
+authors:
+  - family-names: Zhu
+    given-names: Yue
+    affiliation: "College of Computing, Georgia Institute of Technology"
+    email: yzhu766@gatech.edu
+  - family-names: Liu
+    given-names: Qingyang
+    affiliation: "Khoury College of Computer Sciences, Northeastern University"
+repository-code: "https://github.com/USER/pfas-foundation-model"
+license: MIT
+keywords:
+  - PFAS
+  - multi-task learning
+  - chemical foundation model
+  - conformal prediction
+  - ToxCast
+  - domain adaptation
+preferred-citation:
+  type: article
+  title: "A Chemical Foundation Model Benchmark for PFAS Bioactivity Prediction: Multi-Task Fine-Tuning Beats Fingerprint Baselines, PFAS Domain Pretraining Does Not Help"
+  authors:
+    - family-names: Zhu
+      given-names: Yue
+    - family-names: Liu
+      given-names: Qingyang
+  journal: "Environmental Science & Technology"
+  year: 2026
+  notes: "Manuscript under review."

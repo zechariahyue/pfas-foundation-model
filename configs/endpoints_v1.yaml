@@ -1,0 +1,1774 @@
+version: v1
+notes: 'v1 endpoint set: 7 published + 156 ToxCast endpoints (each with >= 100 distinct
+  PFAS labelled in invitroDB v4.3).'
+scaffold_split:
+  kind: MurckoScaffold
+  n_folds: 5
+  seed: 42
+  include_chirality: false
+ood_subfamily_holdout:
+- ultrashort-chain (<=C3) PFCAs
+- GenX / HFPO-DA family
+- ADONA
+- F-53B
+- fluorotelomer alcohols (FTOH n=4-10)
+few_shot_grid:
+  N_per_endpoint:
+  - 10
+  - 25
+  - 50
+  - 100
+  - all
+  n_seeds_per_N: 5
+endpoints:
+- id: ppara_binding_maeda2024
+  kind: binding
+  n_pfas: 211
+  label_kind: regression (binding score) + classification (binder/non-binder)
+  harvest_status: "manual \u2014 copy from SI"
+- id: httr_disruption_evangelista2025
+  kind: binding/disruption
+  n_pfas: 134
+  label_kind: classification (disruptor y/n) + regression (relative potency)
+  harvest_status: "manual \u2014 open-access download"
+- id: ttr_xspecies_almeida2026
+  kind: binding/disruption
+  n_pfas: 120
+  label_kind: classification (binder y/n)
+  harvest_status: "manual \u2014 copy from SI"
+- id: hsa_binding_jackson2021
+  kind: binding
+  n_pfas: 70
+  label_kind: regression (Tm shift)
+  harvest_status: "manual \u2014 copy from main text + SI"
+- id: hepatotox_lfabp_bondarenko2024
+  kind: binding (proxy for hepatotoxicity)
+  n_pfas: 150
+  label_kind: "regression (MD-derived \u0394G)"
+  harvest_status: "manual \u2014 clone repo"
+- id: kd_soil_water_xie2024
+  kind: partitioning
+  n_pfas: 1274
+  label_kind: regression (log Kd)
+  harvest_status: "manual \u2014 open download"
+- id: membrane_rejection_jeong2024
+  kind: process
+  n_pfas: curated
+  label_kind: regression (% rejection)
+  harvest_status: "manual \u2014 open download"
+- id: toxcast_aeid_75
+  kind: binary
+  n_pfas: 198
+  n_active: 10
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_75.csv
+  assay_name: ATG_CIS
+  endpoint_name: ATG_ERE_CIS
+  organism: human
+  tissue: liver
+- id: toxcast_aeid_3213
+  kind: binary
+  n_pfas: 182
+  n_active: 15
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_3213.csv
+  assay_name: CCTE_Padilla_ZF_Phenotype_Score
+  endpoint_name: CCTE_Padilla_ZF_Score.General
+  organism: zebrafish
+  tissue: NA
+- id: toxcast_aeid_3216
+  kind: binary
+  n_pfas: 182
+  n_active: 17
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_3216.csv
+  assay_name: CCTE_Padilla_ZF_Phenotype_Score
+  endpoint_name: CCTE_Padilla_ZF_Score.Edema
+  organism: zebrafish
+  tissue: NA
+- id: toxcast_aeid_3211
+  kind: binary
+  n_pfas: 182
+  n_active: 24
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_3211.csv
+  assay_name: CCTE_Padilla_ZF_Phenotype_Score
+  endpoint_name: CCTE_Padilla_ZF_Score.Living
+  organism: zebrafish
+  tissue: NA
+- id: toxcast_aeid_3219
+  kind: binary
+  n_pfas: 182
+  n_active: 10
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_3219.csv
+  assay_name: CCTE_Padilla_ZF_Phenotype_Score
+  endpoint_name: CCTE_Padilla_ZF_Score.Position
+  organism: zebrafish
+  tissue: NA
+- id: toxcast_aeid_3215
+  kind: binary
+  n_pfas: 182
+  n_active: 16
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_3215.csv
+  assay_name: CCTE_Padilla_ZF_Phenotype_Score
+  endpoint_name: CCTE_Padilla_ZF_Score.Craniofacial
+  organism: zebrafish
+  tissue: NA
+- id: toxcast_aeid_3214
+  kind: binary
+  n_pfas: 182
+  n_active: 26
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_3214.csv
+  assay_name: CCTE_Padilla_ZF_Phenotype_Score
+  endpoint_name: CCTE_Padilla_ZF_Score.Swim_bladder
+  organism: zebrafish
+  tissue: NA
+- id: toxcast_aeid_3222
+  kind: binary
+  n_pfas: 182
+  n_active: 26
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_3222.csv
+  assay_name: CCTE_Padilla_ZF_Phenotype_Score
+  endpoint_name: CCTE_Padilla_ZF_Score.Any
+  organism: zebrafish
+  tissue: NA
+- id: toxcast_aeid_206
+  kind: binary
+  n_pfas: 168
+  n_active: 62
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_206.csv
+  assay_name: BSK_BE3C
+  endpoint_name: BSK_BE3C_uPAR
+  organism: human
+  tissue: lung
+- id: toxcast_aeid_316
+  kind: binary
+  n_pfas: 168
+  n_active: 82
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_316.csv
+  assay_name: BSK_SAg
+  endpoint_name: BSK_SAg_Proliferation
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_314
+  kind: binary
+  n_pfas: 168
+  n_active: 71
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_314.csv
+  assay_name: BSK_SAg
+  endpoint_name: BSK_SAg_PBMCCytotoxicity
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_236
+  kind: binary
+  n_pfas: 168
+  n_active: 84
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_236.csv
+  assay_name: BSK_hDFCGF
+  endpoint_name: BSK_hDFCGF_CollagenIII
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_190
+  kind: binary
+  n_pfas: 168
+  n_active: 96
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_190.csv
+  assay_name: BSK_BE3C
+  endpoint_name: BSK_BE3C_IP10
+  organism: human
+  tissue: lung
+- id: toxcast_aeid_188
+  kind: binary
+  n_pfas: 168
+  n_active: 71
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_188.csv
+  assay_name: BSK_BE3C
+  endpoint_name: BSK_BE3C_IL1a
+  organism: human
+  tissue: lung
+- id: toxcast_aeid_250
+  kind: binary
+  n_pfas: 168
+  n_active: 66
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_250.csv
+  assay_name: BSK_hDFCGF
+  endpoint_name: BSK_hDFCGF_PAI1
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_198
+  kind: binary
+  n_pfas: 168
+  n_active: 56
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_198.csv
+  assay_name: BSK_BE3C
+  endpoint_name: BSK_BE3C_SRB
+  organism: human
+  tissue: lung
+- id: toxcast_aeid_248
+  kind: binary
+  n_pfas: 168
+  n_active: 65
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_248.csv
+  assay_name: BSK_hDFCGF
+  endpoint_name: BSK_hDFCGF_MMP1
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_240
+  kind: binary
+  n_pfas: 168
+  n_active: 44
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_240.csv
+  assay_name: BSK_hDFCGF
+  endpoint_name: BSK_hDFCGF_IL8
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_242
+  kind: binary
+  n_pfas: 168
+  n_active: 107
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_242.csv
+  assay_name: BSK_hDFCGF
+  endpoint_name: BSK_hDFCGF_IP10
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_244
+  kind: binary
+  n_pfas: 168
+  n_active: 85
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_244.csv
+  assay_name: BSK_hDFCGF
+  endpoint_name: BSK_hDFCGF_MCSF
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_238
+  kind: binary
+  n_pfas: 168
+  n_active: 61
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_238.csv
+  assay_name: BSK_hDFCGF
+  endpoint_name: BSK_hDFCGF_EGFR
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_290
+  kind: binary
+  n_pfas: 168
+  n_active: 59
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_290.csv
+  assay_name: BSK_LPS
+  endpoint_name: BSK_LPS_PGE2
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_292
+  kind: binary
+  n_pfas: 168
+  n_active: 54
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_292.csv
+  assay_name: BSK_LPS
+  endpoint_name: BSK_LPS_SRB
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_288
+  kind: binary
+  n_pfas: 168
+  n_active: 55
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_288.csv
+  assay_name: BSK_LPS
+  endpoint_name: BSK_LPS_MCSF
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_262
+  kind: binary
+  n_pfas: 168
+  n_active: 61
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_262.csv
+  assay_name: BSK_KF3CT
+  endpoint_name: BSK_KF3CT_IL1a
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_264
+  kind: binary
+  n_pfas: 168
+  n_active: 68
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_264.csv
+  assay_name: BSK_KF3CT
+  endpoint_name: BSK_KF3CT_IP10
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_246
+  kind: binary
+  n_pfas: 168
+  n_active: 98
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_246.csv
+  assay_name: BSK_hDFCGF
+  endpoint_name: BSK_hDFCGF_MIG
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_270
+  kind: binary
+  n_pfas: 168
+  n_active: 50
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_270.csv
+  assay_name: BSK_KF3CT
+  endpoint_name: BSK_KF3CT_SRB
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_172
+  kind: binary
+  n_pfas: 168
+  n_active: 96
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_172.csv
+  assay_name: BSK_4H
+  endpoint_name: BSK_4H_Eotaxin3
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_154
+  kind: binary
+  n_pfas: 168
+  n_active: 64
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_154.csv
+  assay_name: BSK_3C
+  endpoint_name: BSK_3C_MCP1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_156
+  kind: binary
+  n_pfas: 168
+  n_active: 37
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_156.csv
+  assay_name: BSK_3C
+  endpoint_name: BSK_3C_MIG
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_158
+  kind: binary
+  n_pfas: 168
+  n_active: 118
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_158.csv
+  assay_name: BSK_3C
+  endpoint_name: BSK_3C_Proliferation
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_160
+  kind: binary
+  n_pfas: 168
+  n_active: 83
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_160.csv
+  assay_name: BSK_3C
+  endpoint_name: BSK_3C_SRB
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_152
+  kind: binary
+  n_pfas: 168
+  n_active: 68
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_152.csv
+  assay_name: BSK_3C
+  endpoint_name: BSK_3C_IL8
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_180
+  kind: binary
+  n_pfas: 168
+  n_active: 56
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_180.csv
+  assay_name: BSK_4H
+  endpoint_name: BSK_4H_uPAR
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_168
+  kind: binary
+  n_pfas: 168
+  n_active: 54
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_168.csv
+  assay_name: BSK_3C
+  endpoint_name: BSK_3C_VCAM1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_178
+  kind: binary
+  n_pfas: 168
+  n_active: 63
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_178.csv
+  assay_name: BSK_4H
+  endpoint_name: BSK_4H_SRB
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_176
+  kind: binary
+  n_pfas: 168
+  n_active: 70
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_176.csv
+  assay_name: BSK_4H
+  endpoint_name: BSK_4H_Pselectin
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_286
+  kind: binary
+  n_pfas: 168
+  n_active: 57
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_286.csv
+  assay_name: BSK_LPS
+  endpoint_name: BSK_LPS_MCP1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_278
+  kind: binary
+  n_pfas: 168
+  n_active: 78
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_278.csv
+  assay_name: BSK_LPS
+  endpoint_name: BSK_LPS_CD40
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_276
+  kind: binary
+  n_pfas: 168
+  n_active: 47
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_276.csv
+  assay_name: BSK_KF3CT
+  endpoint_name: BSK_KF3CT_uPA
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_274
+  kind: binary
+  n_pfas: 168
+  n_active: 61
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_274.csv
+  assay_name: BSK_KF3CT
+  endpoint_name: BSK_KF3CT_TIMP2
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_166
+  kind: binary
+  n_pfas: 168
+  n_active: 58
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_166.csv
+  assay_name: BSK_3C
+  endpoint_name: BSK_3C_uPAR
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_174
+  kind: binary
+  n_pfas: 168
+  n_active: 44
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_174.csv
+  assay_name: BSK_4H
+  endpoint_name: BSK_4H_MCP1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_266
+  kind: binary
+  n_pfas: 168
+  n_active: 58
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_266.csv
+  assay_name: BSK_KF3CT
+  endpoint_name: BSK_KF3CT_MCP1
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_268
+  kind: binary
+  n_pfas: 168
+  n_active: 87
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_268.csv
+  assay_name: BSK_KF3CT
+  endpoint_name: BSK_KF3CT_MMP9
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_258
+  kind: binary
+  n_pfas: 168
+  n_active: 108
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_258.csv
+  assay_name: BSK_hDFCGF
+  endpoint_name: BSK_hDFCGF_VCAM1
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_254
+  kind: binary
+  n_pfas: 168
+  n_active: 105
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_254.csv
+  assay_name: BSK_hDFCGF
+  endpoint_name: BSK_hDFCGF_SRB
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_260
+  kind: binary
+  n_pfas: 168
+  n_active: 50
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_260.csv
+  assay_name: BSK_KF3CT
+  endpoint_name: BSK_KF3CT_ICAM1
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_184
+  kind: binary
+  n_pfas: 168
+  n_active: 56
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_184.csv
+  assay_name: BSK_4H
+  endpoint_name: BSK_4H_VEGFRII
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_280
+  kind: binary
+  n_pfas: 168
+  n_active: 49
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_280.csv
+  assay_name: BSK_LPS
+  endpoint_name: BSK_LPS_Eselectin
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_256
+  kind: binary
+  n_pfas: 168
+  n_active: 58
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_256.csv
+  assay_name: BSK_hDFCGF
+  endpoint_name: BSK_hDFCGF_TIMP1
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_196
+  kind: binary
+  n_pfas: 168
+  n_active: 72
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_196.csv
+  assay_name: BSK_BE3C
+  endpoint_name: BSK_BE3C_PAI1
+  organism: human
+  tissue: lung
+- id: toxcast_aeid_194
+  kind: binary
+  n_pfas: 168
+  n_active: 135
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_194.csv
+  assay_name: BSK_BE3C
+  endpoint_name: BSK_BE3C_MMP1
+  organism: human
+  tissue: lung
+- id: toxcast_aeid_186
+  kind: binary
+  n_pfas: 168
+  n_active: 91
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_186.csv
+  assay_name: BSK_BE3C
+  endpoint_name: BSK_BE3C_HLADR
+  organism: human
+  tissue: lung
+- id: toxcast_aeid_192
+  kind: binary
+  n_pfas: 168
+  n_active: 57
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_192.csv
+  assay_name: BSK_BE3C
+  endpoint_name: BSK_BE3C_MIG
+  organism: human
+  tissue: lung
+- id: toxcast_aeid_182
+  kind: binary
+  n_pfas: 168
+  n_active: 74
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_182.csv
+  assay_name: BSK_4H
+  endpoint_name: BSK_4H_VCAM1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_252
+  kind: binary
+  n_pfas: 168
+  n_active: 115
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_252.csv
+  assay_name: BSK_hDFCGF
+  endpoint_name: BSK_hDFCGF_Proliferation
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_284
+  kind: binary
+  n_pfas: 168
+  n_active: 101
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_284.csv
+  assay_name: BSK_LPS
+  endpoint_name: BSK_LPS_IL8
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_282
+  kind: binary
+  n_pfas: 168
+  n_active: 61
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_282.csv
+  assay_name: BSK_LPS
+  endpoint_name: BSK_LPS_IL1a
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_204
+  kind: binary
+  n_pfas: 168
+  n_active: 57
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_204.csv
+  assay_name: BSK_BE3C
+  endpoint_name: BSK_BE3C_uPA
+  organism: human
+  tissue: lung
+- id: toxcast_aeid_202
+  kind: binary
+  n_pfas: 168
+  n_active: 83
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_202.csv
+  assay_name: BSK_BE3C
+  endpoint_name: BSK_BE3C_tPA
+  organism: human
+  tissue: lung
+- id: toxcast_aeid_210
+  kind: binary
+  n_pfas: 168
+  n_active: 29
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_210.csv
+  assay_name: BSK_CASM3C
+  endpoint_name: BSK_CASM3C_IL6
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_234
+  kind: binary
+  n_pfas: 168
+  n_active: 77
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_234.csv
+  assay_name: BSK_CASM3C
+  endpoint_name: BSK_CASM3C_VCAM1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_214
+  kind: binary
+  n_pfas: 168
+  n_active: 51
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_214.csv
+  assay_name: BSK_CASM3C
+  endpoint_name: BSK_CASM3C_LDLR
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_208
+  kind: binary
+  n_pfas: 168
+  n_active: 48
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_208.csv
+  assay_name: BSK_CASM3C
+  endpoint_name: BSK_CASM3C_HLADR
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_216
+  kind: binary
+  n_pfas: 168
+  n_active: 29
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_216.csv
+  assay_name: BSK_CASM3C
+  endpoint_name: BSK_CASM3C_MCP1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_212
+  kind: binary
+  n_pfas: 168
+  n_active: 26
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_212.csv
+  assay_name: BSK_CASM3C
+  endpoint_name: BSK_CASM3C_IL8
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_306
+  kind: binary
+  n_pfas: 168
+  n_active: 62
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_306.csv
+  assay_name: BSK_SAg
+  endpoint_name: BSK_SAg_Eselectin
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_164
+  kind: binary
+  n_pfas: 168
+  n_active: 57
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_164.csv
+  assay_name: BSK_3C
+  endpoint_name: BSK_3C_TissueFactor
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_150
+  kind: binary
+  n_pfas: 168
+  n_active: 40
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_150.csv
+  assay_name: BSK_3C
+  endpoint_name: BSK_3C_ICAM1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_162
+  kind: binary
+  n_pfas: 168
+  n_active: 60
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_162.csv
+  assay_name: BSK_3C
+  endpoint_name: BSK_3C_Thrombomodulin
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_146
+  kind: binary
+  n_pfas: 168
+  n_active: 55
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_146.csv
+  assay_name: BSK_3C
+  endpoint_name: BSK_3C_Eselectin
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_148
+  kind: binary
+  n_pfas: 168
+  n_active: 68
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_148.csv
+  assay_name: BSK_3C
+  endpoint_name: BSK_3C_HLADR
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_220
+  kind: binary
+  n_pfas: 168
+  n_active: 59
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_220.csv
+  assay_name: BSK_CASM3C
+  endpoint_name: BSK_CASM3C_MIG
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_218
+  kind: binary
+  n_pfas: 168
+  n_active: 48
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_218.csv
+  assay_name: BSK_CASM3C
+  endpoint_name: BSK_CASM3C_MCSF
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_302
+  kind: binary
+  n_pfas: 168
+  n_active: 84
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_302.csv
+  assay_name: BSK_SAg
+  endpoint_name: BSK_SAg_CD40
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_300
+  kind: binary
+  n_pfas: 168
+  n_active: 73
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_300.csv
+  assay_name: BSK_SAg
+  endpoint_name: BSK_SAg_CD38
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_232
+  kind: binary
+  n_pfas: 168
+  n_active: 30
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_232.csv
+  assay_name: BSK_CASM3C
+  endpoint_name: BSK_CASM3C_uPAR
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_222
+  kind: binary
+  n_pfas: 168
+  n_active: 73
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_222.csv
+  assay_name: BSK_CASM3C
+  endpoint_name: BSK_CASM3C_Proliferation
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_226
+  kind: binary
+  n_pfas: 168
+  n_active: 36
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_226.csv
+  assay_name: BSK_CASM3C
+  endpoint_name: BSK_CASM3C_SRB
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_228
+  kind: binary
+  n_pfas: 168
+  n_active: 41
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_228.csv
+  assay_name: BSK_CASM3C
+  endpoint_name: BSK_CASM3C_Thrombomodulin
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_230
+  kind: binary
+  n_pfas: 168
+  n_active: 30
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_230.csv
+  assay_name: BSK_CASM3C
+  endpoint_name: BSK_CASM3C_TissueFactor
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_224
+  kind: binary
+  n_pfas: 168
+  n_active: 53
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_224.csv
+  assay_name: BSK_CASM3C
+  endpoint_name: BSK_CASM3C_SAA
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_294
+  kind: binary
+  n_pfas: 168
+  n_active: 62
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_294.csv
+  assay_name: BSK_LPS
+  endpoint_name: BSK_LPS_TissueFactor
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_298
+  kind: binary
+  n_pfas: 168
+  n_active: 67
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_298.csv
+  assay_name: BSK_LPS
+  endpoint_name: BSK_LPS_VCAM1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_296
+  kind: binary
+  n_pfas: 168
+  n_active: 59
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_296.csv
+  assay_name: BSK_LPS
+  endpoint_name: BSK_LPS_TNFa
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_310
+  kind: binary
+  n_pfas: 168
+  n_active: 60
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_310.csv
+  assay_name: BSK_SAg
+  endpoint_name: BSK_SAg_MCP1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_304
+  kind: binary
+  n_pfas: 168
+  n_active: 76
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_304.csv
+  assay_name: BSK_SAg
+  endpoint_name: BSK_SAg_CD69
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_312
+  kind: binary
+  n_pfas: 168
+  n_active: 35
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_312.csv
+  assay_name: BSK_SAg
+  endpoint_name: BSK_SAg_MIG
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_318
+  kind: binary
+  n_pfas: 168
+  n_active: 64
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_318.csv
+  assay_name: BSK_SAg
+  endpoint_name: BSK_SAg_SRB
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_308
+  kind: binary
+  n_pfas: 168
+  n_active: 70
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_308.csv
+  assay_name: BSK_SAg
+  endpoint_name: BSK_SAg_IL8
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2853
+  kind: binary
+  n_pfas: 160
+  n_active: 58
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2853.csv
+  assay_name: BSK_BF4T
+  endpoint_name: BSK_BF4T_VCAM1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2855
+  kind: binary
+  n_pfas: 160
+  n_active: 46
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2855.csv
+  assay_name: BSK_BF4T
+  endpoint_name: BSK_BF4T_ICAM1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2857
+  kind: binary
+  n_pfas: 160
+  n_active: 22
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2857.csv
+  assay_name: BSK_BF4T
+  endpoint_name: BSK_BF4T_CD90
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2849
+  kind: binary
+  n_pfas: 160
+  n_active: 86
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2849.csv
+  assay_name: BSK_BF4T
+  endpoint_name: BSK_BF4T_MCP1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2891
+  kind: binary
+  n_pfas: 160
+  n_active: 18
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2891.csv
+  assay_name: BSK_CASM3C
+  endpoint_name: BSK_CASM3C_PAI1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2889
+  kind: binary
+  n_pfas: 160
+  n_active: 74
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2889.csv
+  assay_name: BSK_BE3C
+  endpoint_name: BSK_BE3C_MMP9
+  organism: human
+  tissue: lung
+- id: toxcast_aeid_2887
+  kind: binary
+  n_pfas: 160
+  n_active: 43
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2887.csv
+  assay_name: BSK_BE3C
+  endpoint_name: BSK_BE3C_Keratin818
+  organism: human
+  tissue: lung
+- id: toxcast_aeid_2863
+  kind: binary
+  n_pfas: 160
+  n_active: 43
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2863.csv
+  assay_name: BSK_BF4T
+  endpoint_name: BSK_BF4T_Keratin818
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2865
+  kind: binary
+  n_pfas: 160
+  n_active: 32
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2865.csv
+  assay_name: BSK_BF4T
+  endpoint_name: BSK_BF4T_MMP1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2867
+  kind: binary
+  n_pfas: 160
+  n_active: 67
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2867.csv
+  assay_name: BSK_BF4T
+  endpoint_name: BSK_BF4T_MMP3
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2869
+  kind: binary
+  n_pfas: 160
+  n_active: 56
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2869.csv
+  assay_name: BSK_BF4T
+  endpoint_name: BSK_BF4T_MMP9
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2851
+  kind: binary
+  n_pfas: 160
+  n_active: 73
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2851.csv
+  assay_name: BSK_BF4T
+  endpoint_name: BSK_BF4T_Eotaxin3
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2871
+  kind: binary
+  n_pfas: 160
+  n_active: 45
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2871.csv
+  assay_name: BSK_BF4T
+  endpoint_name: BSK_BF4T_PAI1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2919
+  kind: binary
+  n_pfas: 160
+  n_active: 64
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2919.csv
+  assay_name: BSK_IMphg
+  endpoint_name: BSK_IMphg_CD69
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2897
+  kind: binary
+  n_pfas: 160
+  n_active: 34
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2897.csv
+  assay_name: BSK_hDFCGF
+  endpoint_name: BSK_hDFCGF_CollagenI
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_2917
+  kind: binary
+  n_pfas: 160
+  n_active: 67
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2917.csv
+  assay_name: BSK_IMphg
+  endpoint_name: BSK_IMphg_ESelectin
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2885
+  kind: binary
+  n_pfas: 160
+  n_active: 49
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2885.csv
+  assay_name: BSK_BE3C
+  endpoint_name: BSK_BE3C_EGFR
+  organism: human
+  tissue: lung
+- id: toxcast_aeid_2881
+  kind: binary
+  n_pfas: 160
+  n_active: 67
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2881.csv
+  assay_name: BSK_BE3C
+  endpoint_name: BSK_BE3C_ITAC
+  organism: human
+  tissue: lung
+- id: toxcast_aeid_2883
+  kind: binary
+  n_pfas: 160
+  n_active: 82
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2883.csv
+  assay_name: BSK_BE3C
+  endpoint_name: BSK_BE3C_IL8
+  organism: human
+  tissue: lung
+- id: toxcast_aeid_2911
+  kind: binary
+  n_pfas: 160
+  n_active: 52
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2911.csv
+  assay_name: BSK_IMphg
+  endpoint_name: BSK_IMphg_MIP1a
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2909
+  kind: binary
+  n_pfas: 160
+  n_active: 53
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2909.csv
+  assay_name: BSK_IMphg
+  endpoint_name: BSK_IMphg_MCP1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2907
+  kind: binary
+  n_pfas: 160
+  n_active: 68
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2907.csv
+  assay_name: BSK_KF3CT
+  endpoint_name: BSK_KF3CT_PAI1
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_2913
+  kind: binary
+  n_pfas: 160
+  n_active: 57
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2913.csv
+  assay_name: BSK_IMphg
+  endpoint_name: BSK_IMphg_VCAM1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2927
+  kind: binary
+  n_pfas: 160
+  n_active: 109
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2927.csv
+  assay_name: BSK_IMphg
+  endpoint_name: BSK_IMphg_IL10
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2929
+  kind: binary
+  n_pfas: 160
+  n_active: 41
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2929.csv
+  assay_name: BSK_IMphg
+  endpoint_name: BSK_IMphg_SRB
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2899
+  kind: binary
+  n_pfas: 160
+  n_active: 110
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2899.csv
+  assay_name: BSK_hDFCGF
+  endpoint_name: BSK_hDFCGF_ITAC
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_2837
+  kind: binary
+  n_pfas: 160
+  n_active: 37
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2837.csv
+  assay_name: BSK_MyoF
+  endpoint_name: BSK_MyoF_IL8
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2835
+  kind: binary
+  n_pfas: 160
+  n_active: 59
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2835.csv
+  assay_name: BSK_MyoF
+  endpoint_name: BSK_MyoF_CollagenIV
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2875
+  kind: binary
+  n_pfas: 160
+  n_active: 71
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2875.csv
+  assay_name: BSK_BF4T
+  endpoint_name: BSK_BF4T_tPA
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2877
+  kind: binary
+  n_pfas: 160
+  n_active: 44
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2877.csv
+  assay_name: BSK_BF4T
+  endpoint_name: BSK_BF4T_uPA
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2815
+  kind: binary
+  n_pfas: 160
+  n_active: 53
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2815.csv
+  assay_name: BSK_BT
+  endpoint_name: BSK_BT_xIL17A
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2817
+  kind: binary
+  n_pfas: 160
+  n_active: 79
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2817.csv
+  assay_name: BSK_BT
+  endpoint_name: BSK_BT_xIL17F
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2819
+  kind: binary
+  n_pfas: 160
+  n_active: 50
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2819.csv
+  assay_name: BSK_BT
+  endpoint_name: BSK_BT_xIL2
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2809
+  kind: binary
+  n_pfas: 160
+  n_active: 83
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2809.csv
+  assay_name: BSK_BT
+  endpoint_name: BSK_BT_Bcell_Proliferation
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2829
+  kind: binary
+  n_pfas: 160
+  n_active: 63
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2829.csv
+  assay_name: BSK_MyoF
+  endpoint_name: BSK_MyoF_VCAM1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2923
+  kind: binary
+  n_pfas: 160
+  n_active: 41
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2923.csv
+  assay_name: BSK_IMphg
+  endpoint_name: BSK_IMphg_IL1a
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2921
+  kind: binary
+  n_pfas: 160
+  n_active: 88
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2921.csv
+  assay_name: BSK_IMphg
+  endpoint_name: BSK_IMphg_IL8
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2925
+  kind: binary
+  n_pfas: 160
+  n_active: 32
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2925.csv
+  assay_name: BSK_IMphg
+  endpoint_name: BSK_IMphg_MCSF
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2833
+  kind: binary
+  n_pfas: 160
+  n_active: 63
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2833.csv
+  assay_name: BSK_MyoF
+  endpoint_name: BSK_MyoF_CollagenIII
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2915
+  kind: binary
+  n_pfas: 160
+  n_active: 80
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2915.csv
+  assay_name: BSK_IMphg
+  endpoint_name: BSK_IMphg_CD40
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2831
+  kind: binary
+  n_pfas: 160
+  n_active: 63
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2831.csv
+  assay_name: BSK_MyoF
+  endpoint_name: BSK_MyoF_CollagenI
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2839
+  kind: binary
+  n_pfas: 160
+  n_active: 48
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2839.csv
+  assay_name: BSK_MyoF
+  endpoint_name: BSK_MyoF_Decorin
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2841
+  kind: binary
+  n_pfas: 160
+  n_active: 42
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2841.csv
+  assay_name: BSK_MyoF
+  endpoint_name: BSK_MyoF_MMP1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2873
+  kind: binary
+  n_pfas: 160
+  n_active: 41
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2873.csv
+  assay_name: BSK_BF4T
+  endpoint_name: BSK_BF4T_SRB
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2811
+  kind: binary
+  n_pfas: 160
+  n_active: 70
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2811.csv
+  assay_name: BSK_BT
+  endpoint_name: BSK_BT_PBMCCytotoxicity
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2843
+  kind: binary
+  n_pfas: 160
+  n_active: 46
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2843.csv
+  assay_name: BSK_MyoF
+  endpoint_name: BSK_MyoF_PAI1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2813
+  kind: binary
+  n_pfas: 160
+  n_active: 60
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2813.csv
+  assay_name: BSK_BT
+  endpoint_name: BSK_BT_sIgG
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2859
+  kind: binary
+  n_pfas: 160
+  n_active: 61
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2859.csv
+  assay_name: BSK_BF4T
+  endpoint_name: BSK_BF4T_IL8
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2827
+  kind: binary
+  n_pfas: 160
+  n_active: 33
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2827.csv
+  assay_name: BSK_MyoF
+  endpoint_name: BSK_MyoF_bFGF
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2861
+  kind: binary
+  n_pfas: 160
+  n_active: 44
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2861.csv
+  assay_name: BSK_BF4T
+  endpoint_name: BSK_BF4T_IL1a
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2825
+  kind: binary
+  n_pfas: 160
+  n_active: 69
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2825.csv
+  assay_name: BSK_MyoF
+  endpoint_name: BSK_MyoF_ACTA1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2823
+  kind: binary
+  n_pfas: 160
+  n_active: 129
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2823.csv
+  assay_name: BSK_BT
+  endpoint_name: BSK_BT_xTNFa
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2821
+  kind: binary
+  n_pfas: 160
+  n_active: 50
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2821.csv
+  assay_name: BSK_BT
+  endpoint_name: BSK_BT_xIL6
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2847
+  kind: binary
+  n_pfas: 160
+  n_active: 44
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2847.csv
+  assay_name: BSK_MyoF
+  endpoint_name: BSK_MyoF_TIMP1
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2845
+  kind: binary
+  n_pfas: 160
+  n_active: 55
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2845.csv
+  assay_name: BSK_MyoF
+  endpoint_name: BSK_MyoF_SRB
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2931
+  kind: binary
+  n_pfas: 160
+  n_active: 87
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2931.csv
+  assay_name: BSK_IMphg
+  endpoint_name: BSK_IMphg_SRB.Mphg
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2895
+  kind: binary
+  n_pfas: 160
+  n_active: 61
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2895.csv
+  assay_name: BSK_hDFCGF
+  endpoint_name: BSK_hDFCGF_ICAM1
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_2893
+  kind: binary
+  n_pfas: 160
+  n_active: 78
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2893.csv
+  assay_name: BSK_hDFCGF
+  endpoint_name: BSK_hDFCGF_MCP1
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_2879
+  kind: binary
+  n_pfas: 160
+  n_active: 47
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2879.csv
+  assay_name: BSK_BE3C
+  endpoint_name: BSK_BE3C_ICAM1
+  organism: human
+  tissue: lung
+- id: toxcast_aeid_2901
+  kind: binary
+  n_pfas: 160
+  n_active: 76
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2901.csv
+  assay_name: BSK_hDFCGF
+  endpoint_name: BSK_hDFCGF_TIMP2
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_2903
+  kind: binary
+  n_pfas: 160
+  n_active: 59
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2903.csv
+  assay_name: BSK_KF3CT
+  endpoint_name: BSK_KF3CT_IL8
+  organism: human
+  tissue: skin
+- id: toxcast_aeid_2933
+  kind: binary
+  n_pfas: 160
+  n_active: 65
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2933.csv
+  assay_name: BSK_LPS
+  endpoint_name: BSK_LPS_Thrombomodulin
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2935
+  kind: binary
+  n_pfas: 160
+  n_active: 75
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2935.csv
+  assay_name: BSK_LPS
+  endpoint_name: BSK_LPS_CD69
+  organism: human
+  tissue: vascular
+- id: toxcast_aeid_2905
+  kind: binary
+  n_pfas: 160
+  n_active: 45
+  label_kind: binary
+  harvest_status: auto from invitroDB v4.3
+  labels_csv: plan_b\data_cache\toxcast_pfas\aeid_2905.csv
+  assay_name: BSK_KF3CT
+  endpoint_name: BSK_KF3CT_MIG
+  organism: human
+  tissue: skin
