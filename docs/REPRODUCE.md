@@ -22,6 +22,13 @@ are marked **[GPU]**; the rest are CPU-only.
 | OOD | `15_…`, `17_…`, `31_subfamily_out_cv.py` | leave-1-subfamily-out true OOD | **[GPU]** |
 | GNN | `32_gnn_baseline.py` | from-scratch GINE MPNN multi-task | **[GPU]** |
 | SI tables | `33_make_si_tables.py` | regenerate Tables S1–S6 (no training) | CPU |
+| Representations | `34_morgan_saturation.py`, `35_representation_baselines.py` | fingerprint degeneracy; 8-way 1D/2D/3D sweep on matched folds | CPU (~25 min) |
+| Missingness | `36_missingness_analysis.py` | structured label missingness vs Butina clusters and CV folds | CPU |
+| Chem. space / AD | `37_chemspace_applicability.py` | t-SNE chemical space; applicability domain in and out of sample | CPU (~3 min) |
+| Threshold metrics | `38_threshold_metrics.py` | F1 / MCC / balanced accuracy at a train-fold-selected cut | CPU (~10 min) |
+| CV robustness | `39_cv_robustness.py --mode repeated` | repeat the 5-fold protocol over 5 independent partitions | **[GPU]** ~20 min |
+| Overlap / encoders | `40_tox21_overlap_and_encoder_diagnostics.py` | Tox21-vs-ToxCast overlap; label-free encoder diagnostics | **[GPU]** |
+| SI tables (rev.) | `41_make_si_revision_tables.py`, `42_si_endpoint_catalogue.py` | Tables S7–S13 (no training) | CPU |
 
 ## Main-text tables
 
